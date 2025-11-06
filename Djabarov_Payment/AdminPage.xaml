@@ -1,0 +1,55 @@
+﻿<Page x:Class="Djabarov_Payment.Pages.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Панель администратора">
+    <Grid Background="#F5F5F5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Панель администратора" 
+                   Grid.Row="0"
+                   FontSize="24" 
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center" 
+                   Margin="0,20,0,20"/>
+
+        <UniformGrid Grid.Row="1" 
+                     Columns="2" 
+                     Rows="2" 
+                     HorizontalAlignment="Center" 
+                     VerticalAlignment="Center"
+                     Width="600" 
+                     Height="400">
+
+            <Button x:Name="BtnTab1" 
+                    Content="👥&#x0a;Управление&#x0a;пользователями" 
+                    FontSize="16"
+                    Margin="20" 
+                    Height="150"
+                    Click="BtnTab1_Click"/>
+
+            <Button x:Name="BtnTab2" 
+                    Content="📁&#x0a;Управление&#x0a;категориями" 
+                    FontSize="16"
+                    Margin="20" 
+                    Height="150"
+                    Click="BtnTab2_Click"/>
+
+            <Button x:Name="BtnTab3" 
+                    Content="💰&#x0a;Управление&#x0a;платежами" 
+                    FontSize="16"
+                    Margin="20" 
+                    Height="150"
+                    Click="BtnTab3_Click"/>
+
+            <Button x:Name="BtnTab4" 
+                    Content="📊&#x0a;Диаграммы&#x0a;и отчеты" 
+                    FontSize="16"
+                    Margin="20" 
+                    Height="150"
+                    Click="BtnTab4_Click"/>
+        </UniformGrid>
+    </Grid>
+</Page>
