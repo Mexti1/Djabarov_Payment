@@ -1,0 +1,53 @@
+﻿<Page x:Class="Djabarov_Payment.Pages.CategoryTabPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Управление категориями">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- Таблица категорий -->
+        <DataGrid Grid.Row="0" x:Name="DataGridCategory" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  SelectionMode="Extended">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="100"/>
+                <DataGridTextColumn Header="Название категории" Binding="{Binding Name}" Width="400"/>
+
+                <DataGridTemplateColumn Width="*" Header="Действия">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="ButtonEdit" 
+                                    Content="Редактировать" 
+                                    ToolTip="Редактировать категорию"
+                                    Click="ButtonEdit_Click"
+                                    Margin="5"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Панель кнопок -->
+        <Grid Grid.Row="1" Background="#F0F0F0">
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Center">
+                <Button x:Name="ButtonAdd" 
+                        ToolTip="Добавить новую категорию" 
+                        Content="➕ Добавить" 
+                        Width="150"
+                        Click="ButtonAdd_Click"/>
+
+                <Button x:Name="ButtonDel" 
+                        ToolTip="Удалить выбранные категории" 
+                        Content="🗑️ Удалить" 
+                        Width="150"
+                        Click="ButtonDel_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

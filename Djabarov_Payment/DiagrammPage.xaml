@@ -1,0 +1,37 @@
+﻿<Page x:Class="Djabarov_Payment.Pages.DiagrammPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+      xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+      Title="Диаграмма">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top" Margin="0,0,0,10" HorizontalAlignment="Left">
+            <TextBlock Text="Пользователь:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="CmbUser" Width="220" DisplayMemberPath="FIO"/>
+
+            <TextBlock Text="Тип диаграммы:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+            <ComboBox x:Name="CmbDiagram" Width="180"/>
+
+            <Button Content="Обновить" Margin="12,0,0,0" Click="ButtonRefresh_Click"/>
+        </StackPanel>
+
+        <!-- Хост для WinForms.Chart -->
+        <wfi:WindowsFormsHost x:Name="ChartHost" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+
+        <!-- Текст при отсутствии данных -->
+        <TextBlock x:Name="NoDataText"
+                   Grid.Row="1"
+                   Text="Нет данных для отображения"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="Collapsed"/>
+    </Grid>
+</Page>
